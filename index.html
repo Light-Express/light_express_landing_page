@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Light Express | Coming soon</title>
+    <meta
+      name="description"
+      content="Light Express by Limelight Couriers: a courier app for Uyo. Coming soon to iOS and Android."
+    />
+    <meta name="theme-color" content="#07090D" />
+    <style>
+      /* Page colour before the app loads. Keep in step with palette.obsidian and palette.pearl. */
+      html { background: #07090d; color-scheme: dark; }
+      html[data-theme='light'] { background: #eef1f5; color-scheme: light; }
+    </style>
+    <script>
+      // Picks the theme before first paint so there is no flash. Mirrors src/theme/themeMode.ts.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('le.theme');
+        } catch (e) {}
+        var mode =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+        document.documentElement.setAttribute('data-theme', mode);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

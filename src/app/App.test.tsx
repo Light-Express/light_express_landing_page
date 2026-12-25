@@ -1,0 +1,52 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import App from './App';
+
+function mockSystemTheme(prefersLight: boolean) {
+  vi.stubGlobal('matchMedia', () => ({
+    matches: prefersLight,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+}
+
+const themeOnPage = () => document.documentElement.getAttribute('data-theme');
+const toggle = () => screen.getByRole('button', { name: /theme/i });
+
+beforeEach(() => {
+  localStorage.clear();
+  mockSystemTheme(false);
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+test('follows the system theme by default', () => {
+  mockSystemTheme(true);
+  render(<App />);
+  expect(themeOnPage()).toBe('light');
+  expect(toggle().getAttribute('aria-label')).toMatch(/system/i);
+});
+
+test('cycles System, Light, Dark and saves the choice', () => {
+  render(<App />);
+  expect(themeOnPage()).toBe('dark');
+
+  fireEvent.click(toggle());
+  expect(themeOnPage()).toBe('light');
+  expect(localStorage.getItem('le.theme')).toBe('light');
+
+  fireEvent.click(toggle());
+  expect(themeOnPage()).toBe('dark');
+  expect(localStorage.getItem('le.theme')).toBe('dark');
+
+  fireEvent.click(toggle());
+  expect(localStorage.getItem('le.theme')).toBe('system');
+});
+
+test('restores a saved choice over the system theme', () => {
+  localStorage.setItem('le.theme', 'light');
+  render(<App />);
+  expect(themeOnPage()).toBe('light');
+});
