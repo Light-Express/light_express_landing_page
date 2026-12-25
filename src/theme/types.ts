@@ -21,6 +21,12 @@ export interface AppTheme {
     onAccent: string;
     textPrimary: string;
     textSecondary: string;
+    /** Backdrop dot grid. */
+    gridDot: string;
+    /** Soft lime light in the backdrop corners. */
+    spotlight: string;
+    /** Opaque stand-in for glass when blur is unavailable or unwanted. */
+    solid: string;
   };
   glow: string;
   fonts: typeof fonts;

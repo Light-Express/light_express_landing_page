@@ -1,23 +1,17 @@
 import styled from 'styled-components';
-import { ThemeToggle } from '@/shared/components';
+import { PageLayout } from '@/shared/components';
 import { fadeUp } from '@/theme';
 
-const Page = styled.main`
-  min-height: 100vh;
-  min-height: 100dvh;
+const Placeholder = styled.section`
+  flex: 1;
   display: grid;
   place-content: center;
   justify-items: center;
   gap: ${({ theme }) => theme.spacing(4)};
-  padding: ${({ theme }) => theme.spacing(6)};
+  min-height: 60vh;
+  padding: ${({ theme }) => theme.spacing(10)} ${({ theme }) => theme.spacing(6)};
   text-align: center;
   animation: ${fadeUp} 600ms ease both;
-`;
-
-const Corner = styled.div`
-  position: fixed;
-  top: ${({ theme }) => theme.spacing(4)};
-  right: ${({ theme }) => theme.spacing(4)};
 `;
 
 const Eyebrow = styled.p`
@@ -38,16 +32,15 @@ const Note = styled.p`
   color: ${({ theme }) => theme.colors.textSecondary};
 `;
 
-/** Placeholder for Feature 1. Feature sections are added here as each one is approved. */
+/** Feature sections are added here as each one is approved. */
 export function LandingPage() {
   return (
-    <Page>
-      <Corner>
-        <ThemeToggle />
-      </Corner>
-      <Eyebrow>Coming soon</Eyebrow>
-      <Title>Light Express</Title>
-      <Note>by Limelight Couriers</Note>
-    </Page>
+    <PageLayout>
+      <Placeholder>
+        <Eyebrow>Coming soon</Eyebrow>
+        <Title>Light Express</Title>
+        <Note>by Limelight Couriers</Note>
+      </Placeholder>
+    </PageLayout>
   );
 }

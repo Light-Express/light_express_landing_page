@@ -14,11 +14,6 @@ export const GlobalStyle = createGlobalStyle`
     margin: 0;
     min-height: 100vh;
     min-height: 100dvh;
-    background: radial-gradient(
-      ellipse 110% 75% at 50% 0%,
-      ${({ theme }) => theme.colors.bgGradient[0]},
-      ${({ theme }) => theme.colors.bgGradient[1]}
-    ) fixed;
     color: ${({ theme }) => theme.colors.textPrimary};
     font-family: ${({ theme }) => theme.fonts.sans};
     line-height: 1.5;

@@ -3,7 +3,7 @@
 A "coming soon" page for **Light Express**, the courier app by **Limelight Couriers** (Uyo, Nigeria).
 Frontend only: no backend, no API calls, no forms that collect data.
 
-**Status:** architecture approved. Feature 1 is built and awaiting review.
+**Status:** architecture approved. Feature 1 is approved; Feature 2 is built and awaiting review.
 
 ---
 
@@ -209,8 +209,8 @@ Built one at a time. After each, you review it in the browser and approve before
 
 | # | Feature | What you will see | Approval |
 | --- | --- | --- | --- |
-| 1 | **Foundation**: project setup, folders, theme, light/dark, global styles | A themed blank page with a working theme toggle | 🔍 In review |
-| 2 | **Brand and layout**: logo, navbar, footer, backdrop | The page frame in both themes | ⬜ |
+| 1 | **Foundation**: project setup, folders, theme, light/dark, global styles | A themed blank page with a working theme toggle | ✅ |
+| 2 | **Brand and layout**: logo, navbar, footer, backdrop | The page frame in both themes | 🔍 In review |
 | 3 | **Store availability**: the two "coming soon" tiles | Non-clickable App Store and Google Play tiles | ⬜ |
 | 4 | **Hero**: headline, coming-soon badge, phone mockup, animation | The complete first screen | ⬜ |
 | 5 | **App features** | Feature cards with scroll reveal | ⬜ |

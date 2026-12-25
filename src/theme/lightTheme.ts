@@ -19,6 +19,9 @@ export const lightTheme: AppTheme = {
     onAccent: palette.navy,
     textPrimary: palette.navy,
     textSecondary: '#5B6577',
+    gridDot: 'rgba(31, 38, 51, 0.09)',
+    spotlight: 'rgba(166, 216, 46, 0.22)',
+    solid: palette.white,
   },
   glow: '0 0 18px rgba(166, 216, 46, 0.25)',
 };

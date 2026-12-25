@@ -19,6 +19,9 @@ export const darkTheme: AppTheme = {
     onAccent: palette.navy,
     textPrimary: '#F4F6F8',
     textSecondary: '#9AA3B2',
+    gridDot: 'rgba(255, 255, 255, 0.07)',
+    spotlight: 'rgba(166, 216, 46, 0.16)',
+    solid: '#1B2230',
   },
   glow: '0 0 24px rgba(166, 216, 46, 0.4)',
 };

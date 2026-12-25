@@ -22,6 +22,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+test('frames the page with a navbar and footer', () => {
+  render(<App />);
+  expect(screen.getByRole('navigation', { name: 'Main' })).toBeTruthy();
+  expect(screen.getByRole('contentinfo')).toBeTruthy();
+  expect(screen.getByRole('img', { name: /limelight couriers/i })).toBeTruthy();
+});
+
 test('follows the system theme by default', () => {
   mockSystemTheme(true);
   render(<App />);
