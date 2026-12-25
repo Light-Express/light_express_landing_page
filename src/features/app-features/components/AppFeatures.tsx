@@ -1,14 +1,9 @@
 import styled from 'styled-components';
-import { Container, Reveal, SectionHeading } from '@/shared/components';
+import { Container, Reveal, Section, SectionHeading } from '@/shared/components';
 import { GlassCard } from '@/shared/ui';
 import { media } from '@/theme';
 import { appFeaturesContent } from '../data/content';
-
-const Section = styled.section`
-  /* Keeps the heading clear of the sticky navbar when jumping here. */
-  scroll-margin-top: 80px;
-  padding-block: ${({ theme }) => theme.spacing(16)};
-`;
+import { PlannedFeatures } from './PlannedFeatures';
 
 const Grid = styled.ul`
   display: grid;
@@ -74,6 +69,7 @@ export function AppFeatures() {
             </li>
           ))}
         </Grid>
+        <PlannedFeatures />
       </Container>
     </Section>
   );

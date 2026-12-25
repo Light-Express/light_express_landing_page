@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import App from './App';
 
@@ -38,9 +38,26 @@ test('opens with the hero: headline, store tiles and app preview', () => {
 
 test('lists the app features and links to them from the navbar', () => {
   render(<App />);
-  expect(screen.getByRole('region', { name: 'Deliveries made simple' }).querySelectorAll('h3')).toHaveLength(4);
+  const features = screen.getByRole('region', { name: 'Deliveries made simple' });
+  expect(within(features).getByRole('heading', { name: 'Live tracking' })).toBeTruthy();
   // hidden: true because the navbar links only show from tablet width up.
   expect(screen.getByRole('link', { name: 'Features', hidden: true }).getAttribute('href')).toBe('#features');
+});
+
+test('lists what is planned, marked as coming soon', () => {
+  render(<App />);
+  const planned = within(screen.getByRole('list', { name: 'More on the way' }));
+  for (const name of ['Shopping', 'Food orders', 'Groceries', 'Drugs', 'Subscriptions']) {
+    expect(planned.getByRole('heading', { name })).toBeTruthy();
+  }
+  expect(planned.getAllByText('Coming soon')).toHaveLength(5);
+});
+
+test('explains the three steps and links to them', () => {
+  render(<App />);
+  const steps = within(screen.getByRole('region', { name: 'Three steps to send' })).getAllByRole('heading', { level: 3 });
+  expect(steps.map((step) => step.textContent)).toEqual(['Book', 'Pay', 'Track']);
+  expect(screen.getByRole('link', { name: 'How it works', hidden: true }).getAttribute('href')).toBe('#how-it-works');
 });
 
 test('follows the system theme by default', () => {

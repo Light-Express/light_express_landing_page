@@ -1,4 +1,14 @@
-import { MapPinned, Route, ShieldCheck, Tag } from 'lucide-react';
+import {
+  MapPinned,
+  Pill,
+  Repeat,
+  Route,
+  ShieldCheck,
+  ShoppingBag,
+  ShoppingBasket,
+  Tag,
+  Utensils,
+} from 'lucide-react';
 
 export const appFeaturesContent = {
   eyebrow: 'Features',
@@ -25,5 +35,19 @@ export const appFeaturesContent = {
       title: 'Secure payment',
       text: 'Pay safely in the app with Paystack.',
     },
+  ],
+};
+
+/** Not available yet. Wording follows the app's own "coming soon" screens. */
+export const plannedContent = {
+  title: 'More on the way',
+  text: 'Deliveries come first. Here is what we plan to add, with more to follow.',
+  badge: 'Coming soon',
+  items: [
+    { Icon: ShoppingBag, title: 'Shopping', text: 'Everyday items and goods from local stores.' },
+    { Icon: Utensils, title: 'Food orders', text: 'Meals and drinks from restaurants near you.' },
+    { Icon: ShoppingBasket, title: 'Groceries', text: 'Fresh groceries from partner stores.' },
+    { Icon: Pill, title: 'Drugs', text: 'Medicines from licensed pharmacies.' },
+    { Icon: Repeat, title: 'Subscriptions', text: 'Plans with lower delivery rates for regular senders.' },
   ],
 };

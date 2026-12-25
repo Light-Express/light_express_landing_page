@@ -7,3 +7,4 @@ export { PageLayout } from './PageLayout';
 export { ThemeToggle } from './ThemeToggle';
 export { Reveal } from './Reveal';
 export { SectionHeading } from './SectionHeading';
+export { Section } from './Section';
