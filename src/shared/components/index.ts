@@ -5,3 +5,5 @@ export { Footer } from './Footer';
 export { Navbar } from './Navbar';
 export { PageLayout } from './PageLayout';
 export { ThemeToggle } from './ThemeToggle';
+export { Reveal } from './Reveal';
+export { SectionHeading } from './SectionHeading';

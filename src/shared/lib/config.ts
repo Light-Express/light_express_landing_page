@@ -9,5 +9,5 @@ export const config = {
   companyName: 'Limelight Couriers',
   city: 'Uyo, Nigeria',
   /** Each section adds its link here when it is built, so the navbar never points at nothing. */
-  navLinks: [] as NavLink[],
+  navLinks: [{ label: 'Features', sectionId: 'features' }] as NavLink[],
 };

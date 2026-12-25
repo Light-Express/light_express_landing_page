@@ -12,6 +12,15 @@ const Header = styled.header`
   z-index: 10;
   padding-top: ${({ theme }) => theme.spacing(3)};
   animation: ${fadeUp} 500ms ease backwards;
+
+  /* Fades out content scrolling past the gap above the floating bar, as the app does under its tab bar. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 50%;
+    z-index: -1;
+    background: linear-gradient(${({ theme }) => theme.colors.bgGradient[0]} 35%, transparent);
+  }
 `;
 
 const Bar = styled.nav`

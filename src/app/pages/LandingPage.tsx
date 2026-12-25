@@ -1,3 +1,4 @@
+import { AppFeatures } from '@/features/app-features';
 import { Hero } from '@/features/hero';
 import { PageLayout } from '@/shared/components';
 
@@ -6,6 +7,7 @@ export function LandingPage() {
   return (
     <PageLayout>
       <Hero />
+      <AppFeatures />
     </PageLayout>
   );
 }

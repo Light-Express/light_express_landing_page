@@ -36,6 +36,13 @@ test('opens with the hero: headline, store tiles and app preview', () => {
   expect(screen.getByRole('img', { name: /app home screen/i })).toBeTruthy();
 });
 
+test('lists the app features and links to them from the navbar', () => {
+  render(<App />);
+  expect(screen.getByRole('region', { name: 'Deliveries made simple' }).querySelectorAll('h3')).toHaveLength(4);
+  // hidden: true because the navbar links only show from tablet width up.
+  expect(screen.getByRole('link', { name: 'Features', hidden: true }).getAttribute('href')).toBe('#features');
+});
+
 test('follows the system theme by default', () => {
   mockSystemTheme(true);
   render(<App />);
