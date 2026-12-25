@@ -29,6 +29,13 @@ test('frames the page with a navbar and footer', () => {
   expect(screen.getByRole('img', { name: /limelight couriers/i })).toBeTruthy();
 });
 
+test('opens with the hero: headline, store tiles and app preview', () => {
+  render(<App />);
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Send anything around Uyo.');
+  expect(screen.getByText('Coming soon to Google Play')).toBeTruthy();
+  expect(screen.getByRole('img', { name: /app home screen/i })).toBeTruthy();
+});
+
 test('follows the system theme by default', () => {
   mockSystemTheme(true);
   render(<App />);
