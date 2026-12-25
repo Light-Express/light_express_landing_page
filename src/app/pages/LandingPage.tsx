@@ -1,11 +1,13 @@
 import styled from 'styled-components';
+import { StoreTiles } from '@/features/store-availability';
 import { PageLayout } from '@/shared/components';
 import { fadeUp } from '@/theme';
 
 const Placeholder = styled.section`
   flex: 1;
   display: grid;
-  place-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   justify-items: center;
   gap: ${({ theme }) => theme.spacing(4)};
   min-height: 60vh;
@@ -40,6 +42,7 @@ export function LandingPage() {
         <Eyebrow>Coming soon</Eyebrow>
         <Title>Light Express</Title>
         <Note>by Limelight Couriers</Note>
+        <StoreTiles />
       </Placeholder>
     </PageLayout>
   );
