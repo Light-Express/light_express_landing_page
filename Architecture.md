@@ -3,7 +3,7 @@
 A "coming soon" page for **Light Express**, the courier app by **Limelight Couriers** (Uyo, Nigeria).
 Frontend only: no backend, no API calls, no forms that collect data.
 
-**Status:** architecture approved. Features 1 to 5 are approved; Feature 6 is built and awaiting review.
+**Status:** architecture approved. Features 1 to 6 are approved, Feature 7 is dropped and Feature 8 is built and awaiting review.
 
 ---
 
@@ -59,7 +59,6 @@ src/
 │   ├── hero/                    Headline, coming-soon badge, phone mockup
 │   ├── app-features/            What the app does
 │   ├── how-it-works/            Three steps
-│   ├── services/                Deliveries now; Groceries and Drugs later
 │   ├── launch-cta/              Closing coming-soon panel
 │   └── not-found/
 ├── shared/                      Used by 2+ features
@@ -148,8 +147,6 @@ below the 4.5:1 accessibility guideline for small text.
 ├──────────────────────────────────────────────┤
 │  1 Book  →  2 Pay  →  3 Track                │  How it works
 ├──────────────────────────────────────────────┤
-│  Deliveries  | Groceries (soon) | Drugs (soon)│  Services
-├──────────────────────────────────────────────┤
 │  Something fast is coming. [store tiles]     │  Launch panel
 ├──────────────────────────────────────────────┤
 │  Limelight Couriers · Uyo · © 2026           │  Footer
@@ -216,9 +213,9 @@ Built one at a time. After each, you review it in the browser and approve before
 | 3 | **Store availability**: the two "coming soon" tiles | Non-clickable App Store and Google Play tiles | ✅ |
 | 4 | **Hero**: headline, coming-soon badge, phone mockup, animation | The complete first screen | ✅ |
 | 5 | **App features** | Feature cards with scroll reveal | ✅ |
-| 6 | **How it works** | Three animated steps | 🔍 In review |
-| 7 | **Services** | Proposed to drop: now shown under App features as "More on the way" | ⬜ |
-| 8 | **Launch panel** | Closing call-out | ⬜ |
+| 6 | **How it works** | Three animated steps | ✅ |
+| 7 | ~~Services~~ | Dropped: covered by "More on the way" under App features | n/a |
+| 8 | **Launch panel** | Closing call-out | 🔍 In review |
 | 9 | **Polish and release**: 404, SEO, accessibility, performance, tests, README, deploy config | Production build ready | ⬜ |
 
 ## 8. Decisions for you

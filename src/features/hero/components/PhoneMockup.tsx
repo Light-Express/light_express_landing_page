@@ -1,8 +1,9 @@
 import { Bell, ClipboardList, House, MapPin, Package, Pill, ShoppingBag, ShoppingBasket, Sparkles, SunMoon, UserRound, Zap } from 'lucide-react';
 import styled from 'styled-components';
+import { BoltEmblem } from '@/shared/components';
+import { CornerBrackets } from '@/shared/ui';
 import { float, glass, media } from '@/theme';
 import { heroContent } from '../data/content';
-import { BoltEmblem } from './BoltEmblem';
 import { RouteMap } from './RouteMap';
 
 const Stage = styled.div`
@@ -80,18 +81,6 @@ const Card = styled.div`
   position: relative;
   padding: 13px;
   border-radius: 18px;
-`;
-
-const Corner = styled.i`
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  border: 0 solid ${({ theme }) => theme.colors.accent};
-
-  &:nth-of-type(1) { top: 6px; left: 6px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
-  &:nth-of-type(2) { top: 6px; right: 6px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
-  &:nth-of-type(3) { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
-  &:nth-of-type(4) { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
 `;
 
 const CardTitle = styled.div`
@@ -197,7 +186,7 @@ export function PhoneMockup() {
           </Header>
 
           <Card>
-            <Corner /><Corner /><Corner /><Corner />
+            <CornerBrackets size={11} inset={6} />
             <CardTitle>
               <Package size={20} /> Send a package
             </CardTitle>

@@ -32,7 +32,8 @@ test('frames the page with a navbar and footer', () => {
 test('opens with the hero: headline, store tiles and app preview', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Send anything around Uyo.');
-  expect(screen.getByText('Coming soon to Google Play')).toBeTruthy();
+  // Once in the hero, once in the closing panel.
+  expect(screen.getAllByText('Coming soon to Google Play')).toHaveLength(2);
   expect(screen.getByRole('img', { name: /app home screen/i })).toBeTruthy();
 });
 
@@ -58,6 +59,13 @@ test('explains the three steps and links to them', () => {
   const steps = within(screen.getByRole('region', { name: 'Three steps to send' })).getAllByRole('heading', { level: 3 });
   expect(steps.map((step) => step.textContent)).toEqual(['Book', 'Pay', 'Track']);
   expect(screen.getByRole('link', { name: 'How it works', hidden: true }).getAttribute('href')).toBe('#how-it-works');
+});
+
+test('closes with a launch panel that repeats the store tiles', () => {
+  render(<App />);
+  const panel = within(screen.getByRole('region', { name: 'Something fast is coming.' }));
+  expect(panel.getByText('Coming soon to the App Store')).toBeTruthy();
+  expect(panel.queryAllByRole('link')).toHaveLength(0);
 });
 
 test('follows the system theme by default', () => {
