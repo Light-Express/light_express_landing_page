@@ -70,7 +70,7 @@ export function Navbar() {
               <Links>
                 {config.navLinks.map((link) => (
                   <li key={link.sectionId}>
-                    <a href={`#${link.sectionId}`}>{link.label}</a>
+                    <a href={`/#${link.sectionId}`}>{link.label}</a>
                   </li>
                 ))}
               </Links>

@@ -2,7 +2,7 @@
 
 export const palette = {
   lime: '#A6D82E',
-  limeText: '#6E9A12', // large lime text on light backgrounds
+  limeText: '#638C10', // large lime text on light backgrounds (a shade darker than the app's, for contrast)
   limeTextSmall: '#4F7009', // small lime text on light backgrounds (web addition, for contrast)
   navy: '#1F2633',
   obsidian: '#07090D',

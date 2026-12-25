@@ -128,7 +128,7 @@ const Tile = styled.div<{ $soon?: boolean }>`
   padding: 10px 2px 8px;
   border-radius: 15px;
   font-weight: 600;
-  opacity: ${({ $soon }) => ($soon ? 0.72 : 1)};
+  color: ${({ theme, $soon }) => ($soon ? theme.colors.textSecondary : theme.colors.textPrimary)};
 
   svg { color: ${({ theme, $soon }) => ($soon ? theme.colors.textSecondary : theme.colors.accent)}; }
   small {

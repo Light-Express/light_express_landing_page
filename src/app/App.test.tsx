@@ -14,6 +14,7 @@ const themeOnPage = () => document.documentElement.getAttribute('data-theme');
 const toggle = () => screen.getByRole('button', { name: /theme/i });
 
 beforeEach(() => {
+  window.history.pushState({}, '', '/');
   localStorage.clear();
   mockSystemTheme(false);
 });
@@ -42,7 +43,7 @@ test('lists the app features and links to them from the navbar', () => {
   const features = screen.getByRole('region', { name: 'Deliveries made simple' });
   expect(within(features).getByRole('heading', { name: 'Live tracking' })).toBeTruthy();
   // hidden: true because the navbar links only show from tablet width up.
-  expect(screen.getByRole('link', { name: 'Features', hidden: true }).getAttribute('href')).toBe('#features');
+  expect(screen.getByRole('link', { name: 'Features', hidden: true }).getAttribute('href')).toBe('/#features');
 });
 
 test('lists what is planned, marked as coming soon', () => {
@@ -58,7 +59,7 @@ test('explains the three steps and links to them', () => {
   render(<App />);
   const steps = within(screen.getByRole('region', { name: 'Three steps to send' })).getAllByRole('heading', { level: 3 });
   expect(steps.map((step) => step.textContent)).toEqual(['Book', 'Pay', 'Track']);
-  expect(screen.getByRole('link', { name: 'How it works', hidden: true }).getAttribute('href')).toBe('#how-it-works');
+  expect(screen.getByRole('link', { name: 'How it works', hidden: true }).getAttribute('href')).toBe('/#how-it-works');
 });
 
 test('closes with a launch panel that repeats the store tiles', () => {
@@ -66,6 +67,14 @@ test('closes with a launch panel that repeats the store tiles', () => {
   const panel = within(screen.getByRole('region', { name: 'Something fast is coming.' }));
   expect(panel.getByText('Coming soon to the App Store')).toBeTruthy();
   expect(panel.queryAllByRole('link')).toHaveLength(0);
+});
+
+test('shows a not found screen for unknown addresses, hidden from search engines', () => {
+  window.history.pushState({}, '', '/nope');
+  render(<App />);
+  expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Back to home' }).getAttribute('href')).toBe('/');
+  expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
 });
 
 test('follows the system theme by default', () => {

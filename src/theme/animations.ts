@@ -28,3 +28,9 @@ export const flicker = keyframes`
   52% { opacity: 0.3; }
   56% { opacity: 1; }
 `;
+
+/** For the main headline: it moves but stays visible, so the browser can count it as painted at once. */
+export const slideUp = keyframes`
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
+`;

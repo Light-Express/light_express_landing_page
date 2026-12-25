@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components';
 import { StoreTiles } from '@/features/store-availability';
 import { Container } from '@/shared/components';
-import { fadeUp, media, ripple } from '@/theme';
+import { fadeUp, media, ripple, slideUp } from '@/theme';
 import { heroContent } from '../data/content';
 import { PhoneMockup } from './PhoneMockup';
 
@@ -76,7 +76,7 @@ const Dot = styled.span`
 `;
 
 const Title = styled.h1`
-  ${enter(1)}
+  animation: ${slideUp} 700ms ease both;
   max-width: 13ch;
   font-size: clamp(2.5rem, 8vw, 4.25rem);
   line-height: 1.06;

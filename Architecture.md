@@ -3,7 +3,7 @@
 A "coming soon" page for **Light Express**, the courier app by **Limelight Couriers** (Uyo, Nigeria).
 Frontend only: no backend, no API calls, no forms that collect data.
 
-**Status:** architecture approved. Features 1 to 6 are approved, Feature 7 is dropped and Feature 8 is built and awaiting review.
+**Status:** architecture approved. Features 1 to 8 are approved (7 was dropped). Feature 9 is built and awaiting review.
 
 ---
 
@@ -49,24 +49,23 @@ src/
 │   ├── App.tsx
 │   ├── providers.tsx            Theme provider + global styles
 │   ├── routes.tsx
+│   ├── ScrollToHash.tsx
 │   ├── ErrorBoundary.tsx
 │   └── pages/LandingPage.tsx    Puts the feature sections in order
 ├── features/                    One folder per feature
 │   ├── store-availability/      App Store / Google Play "coming soon" tiles
-│   │   ├── components/
-│   │   ├── data/stores.ts       status + URL per store (the launch switch)
-│   │   └── index.ts
 │   ├── hero/                    Headline, coming-soon badge, phone mockup
-│   ├── app-features/            What the app does
+│   ├── app-features/            What the app does, and what is planned
 │   ├── how-it-works/            Three steps
 │   ├── launch-cta/              Closing coming-soon panel
 │   └── not-found/
 ├── shared/                      Used by 2+ features
-│   ├── components/              BrandMark, Navbar, Footer, Backdrop, Container, Reveal, ThemeToggle
-│   ├── ui/                      Button, GlassCard, Badge
+│   ├── components/              BrandMark, BoltEmblem, Navbar, Footer, Backdrop, PageLayout,
+│   │                            Container, Section, SectionHeading, Reveal, ThemeToggle
+│   ├── ui/                      GlassCard, CornerBrackets
 │   ├── hooks/                   useInView
-│   └── lib/                     config, storage
-├── theme/                       tokens, lightTheme, darkTheme, GlobalStyle, animations, media,
+│   └── lib/                     config
+├── theme/                       tokens, lightTheme, darkTheme, GlobalStyle, glass, animations, media,
 │                                ThemeModeProvider, styled.d.ts
 └── assets/brand/                Logos copied from the mobile app
 ```
@@ -102,7 +101,7 @@ Taken from `light_mobile_app/src/theme`.
 | Text on lime | `#1F2633` | `#1F2633` |
 | Primary text | `#1F2633` | `#F4F6F8` |
 | Secondary text | `#5B6577` | `#9AA3B2` |
-| Large lime text | `#6E9A12` | `#A6D82E` |
+| Large lime text (adjusted) | `#638C10` | `#A6D82E` |
 | **Small lime text** (new) | `#4F7009` | `#A6D82E` |
 
 The one addition is a darker lime for small text in light mode. The app's `#6E9A12` is about 3.3:1 on white,
@@ -215,8 +214,8 @@ Built one at a time. After each, you review it in the browser and approve before
 | 5 | **App features** | Feature cards with scroll reveal | ✅ |
 | 6 | **How it works** | Three animated steps | ✅ |
 | 7 | ~~Services~~ | Dropped: covered by "More on the way" under App features | n/a |
-| 8 | **Launch panel** | Closing call-out | 🔍 In review |
-| 9 | **Polish and release**: 404, SEO, accessibility, performance, tests, README, deploy config | Production build ready | ⬜ |
+| 8 | **Launch panel** | Closing call-out | ✅ |
+| 9 | **Polish and release**: 404, SEO, accessibility, performance, tests, README, deploy config | Production build ready | 🔍 In review |
 
 ## 8. Decisions for you
 
